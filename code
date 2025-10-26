@@ -1,0 +1,29 @@
+int potPin = A0;     // Potentiometer connected to A0
+int ledPin = 8;      // LED connected to digital pin 8
+int buzzerPin = 9;   // Buzzer connected to digital pin 9
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Potentiometer Control System Started...");
+}
+
+void loop() {
+  int potValue = analogRead(potPin);  // Read potentiometer value (0–1023)
+  Serial.print("Potentiometer value: ");
+  Serial.println(potValue);
+
+  // If potValue > 512 (half-turn), turn on LED and buzzer
+  if (potValue > 512) {  
+    digitalWrite(ledPin, HIGH);
+    digitalWrite(buzzerPin, HIGH);
+  } 
+  // Else, turn both OFF
+  else {  
+    digitalWrite(ledPin, LOW);
+    digitalWrite(buzzerPin, LOW);
+  }
+
+  delay(100);  // Small delay for stability
+}
